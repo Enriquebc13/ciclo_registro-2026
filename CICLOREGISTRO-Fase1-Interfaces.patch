@@ -1,0 +1,534 @@
+diff --git a/src/App.css b/src/App.css
+index f90339d..0cd37c6 100644
+--- a/src/App.css
++++ b/src/App.css
+@@ -1,184 +1,6 @@
+-.counter {
+-  font-size: 16px;
+-  padding: 5px 10px;
+-  border-radius: 5px;
+-  color: var(--accent);
+-  background: var(--accent-bg);
+-  border: 2px solid transparent;
+-  transition: border-color 0.3s;
+-  margin-bottom: 24px;
+-
+-  &:hover {
+-    border-color: var(--accent-border);
+-  }
+-  &:focus-visible {
+-    outline: 2px solid var(--accent);
+-    outline-offset: 2px;
+-  }
+-}
+-
+-.hero {
+-  position: relative;
+-
+-  .base,
+-  .framework,
+-  .vite {
+-    inset-inline: 0;
+-    margin: 0 auto;
+-  }
+-
+-  .base {
+-    width: 170px;
+-    position: relative;
+-    z-index: 0;
+-  }
+-
+-  .framework,
+-  .vite {
+-    position: absolute;
+-  }
+-
+-  .framework {
+-    z-index: 1;
+-    top: 34px;
+-    height: 28px;
+-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+-      scale(1.4);
+-  }
+-
+-  .vite {
+-    z-index: 0;
+-    top: 107px;
+-    height: 26px;
+-    width: auto;
+-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+-      scale(0.8);
+-  }
+-}
+-
+-#center {
+-  display: flex;
+-  flex-direction: column;
+-  gap: 25px;
+-  place-content: center;
+-  place-items: center;
+-  flex-grow: 1;
+-
+-  @media (max-width: 1024px) {
+-    padding: 32px 20px 24px;
+-    gap: 18px;
+-  }
+-}
+-
+-#next-steps {
+-  display: flex;
+-  border-top: 1px solid var(--border);
+-  text-align: left;
+-
+-  & > div {
+-    flex: 1 1 0;
+-    padding: 32px;
+-    @media (max-width: 1024px) {
+-      padding: 24px 20px;
+-    }
+-  }
+-
+-  .icon {
+-    margin-bottom: 16px;
+-    width: 22px;
+-    height: 22px;
+-  }
+-
+-  @media (max-width: 1024px) {
+-    flex-direction: column;
+-    text-align: center;
+-  }
+-}
+-
+-#docs {
+-  border-right: 1px solid var(--border);
+-
+-  @media (max-width: 1024px) {
+-    border-right: none;
+-    border-bottom: 1px solid var(--border);
+-  }
+-}
+-
+-#next-steps ul {
+-  list-style: none;
+-  padding: 0;
+-  display: flex;
+-  gap: 8px;
+-  margin: 32px 0 0;
+-
+-  .logo {
+-    height: 18px;
+-  }
+-
+-  a {
+-    color: var(--text-h);
+-    font-size: 16px;
+-    border-radius: 6px;
+-    background: var(--social-bg);
+-    display: flex;
+-    padding: 6px 12px;
+-    align-items: center;
+-    gap: 8px;
+-    text-decoration: none;
+-    transition: box-shadow 0.3s;
+-
+-    &:hover {
+-      box-shadow: var(--shadow);
+-    }
+-    .button-icon {
+-      height: 18px;
+-      width: 18px;
+-    }
+-  }
+-
+-  @media (max-width: 1024px) {
+-    margin-top: 20px;
+-    flex-wrap: wrap;
+-    justify-content: center;
+-
+-    li {
+-      flex: 1 1 calc(50% - 8px);
+-    }
+-
+-    a {
+-      width: 100%;
+-      justify-content: center;
+-      box-sizing: border-box;
+-    }
+-  }
+-}
+-
+-#spacer {
+-  height: 88px;
+-  border-top: 1px solid var(--border);
+-  @media (max-width: 1024px) {
+-    height: 48px;
+-  }
+-}
+-
+-.ticks {
+-  position: relative;
+-  width: 100%;
+-
+-  &::before,
+-  &::after {
+-    content: '';
+-    position: absolute;
+-    top: -4.5px;
+-    border: 5px solid transparent;
+-  }
+-
+-  &::before {
+-    left: 0;
+-    border-left-color: var(--border);
+-  }
+-  &::after {
+-    right: 0;
+-    border-right-color: var(--border);
+-  }
+-}
++:root{--red:#d51f2a;--red-dark:#a91520;--ink:#171719;--muted:#77777d;--line:#e9e8e6;--paper:#fff;--bg:#f5f5f4;--green:#16845b;--orange:#c47b22}button{border:0;background:none;color:inherit}.brand{display:flex;align-items:center;gap:10px;color:#171719;font-size:15px;letter-spacing:-.5px;line-height:1;font-weight:500}.brand b{font-weight:800}.brand small{display:block;font-size:8px;letter-spacing:1.55px;color:#999;margin-top:6px}.brand-mark{width:36px;height:36px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:Manrope;font-weight:800;font-size:24px;transform:skew(-7deg)}.brand-light{color:#fff}.brand-light .brand-mark{background:#fff;color:var(--red)}.brand-light small{color:#a5a5a8}.btn{display:inline-flex;align-items:center;justify-content:center;gap:17px;padding:13px 19px;font-size:12px;font-weight:700;letter-spacing:.1px;transition:.2s;border-radius:3px}.btn-red{background:var(--red);color:#fff;box-shadow:0 5px 14px #d51f2a22}.btn-red:hover{background:var(--red-dark);transform:translateY(-1px)}.btn-outline{border:1px solid #d8d7d5;background:#fff;color:#28282b}.btn-outline:hover{border-color:var(--red);color:var(--red)}.btn-full{width:100%;margin-top:13px}.eyebrow{font-size:9px;font-weight:800;letter-spacing:2px;color:var(--red)}.muted{color:var(--muted)}.field{display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:700;color:#444}.field i{color:var(--red);font-style:normal}.field input,.field select{width:100%;height:43px;border:1px solid #e1e0de;border-radius:3px;background:#fff;padding:0 12px;color:#29292c;font-size:12px;outline:none}.field input:focus,.field select:focus{border-color:var(--red);box-shadow:0 0 0 3px #d51f2a12}.field input::placeholder{color:#aaa}.public-shell{background:#fff;min-height:100vh}.public-nav{height:78px;max-width:1240px;margin:auto;padding:0 38px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0efed}.public-nav nav{display:flex;align-items:center;gap:35px;font-size:11px;font-weight:600}.public-nav nav a,.public-nav nav>button:not(.nav-login){color:#68686d}.public-nav nav a:hover,.public-nav nav>button:hover{color:var(--red)}.nav-login{padding:11px 15px;border:1px solid #dedddb;border-radius:3px;font-size:11px;font-weight:700}.nav-login span{color:var(--red);margin-left:12px}.landing-hero{max-width:1240px;min-height:530px;margin:auto;padding:65px 55px 60px;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden}.hero-copy{position:relative;z-index:2}.hero-copy h1,.auth-aside h1,.registration-heading h1,.track-card h1{font-family:Manrope,sans-serif;font-size:58px;line-height:1.05;letter-spacing:-3.5px;margin:22px 0 18px;font-weight:800}.hero-copy h1 em,.auth-aside h1 em,.registration-heading h1 em,.track-card h1 em{color:var(--red);font-style:normal}.hero-copy>p,.auth-aside>p,.registration-heading>p,.track-card>p{max-width:440px;color:#77777d;font-size:13px;line-height:1.8}.hero-actions{display:flex;gap:12px;margin-top:28px}.hero-note{margin-top:27px;color:#777;font-size:10px}.hero-note span{color:var(--green);font-weight:800;margin-right:8px}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#20a66d;margin-right:8px;box-shadow:0 0 0 4px #20a66d18}.hero-art{height:410px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at center,#3a1115 0,#191719 43%,#0c0c0d 72%);overflow:hidden;clip-path:polygon(12% 0,100% 0,100% 86%,88% 100%,0 100%,0 14%)}.hero-art:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 28px,#ffffff08 29px 30px)}.art-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:#d51f2a55;filter:blur(75px)}.art-ring{position:absolute;border:1px solid #ffffff20;border-radius:50%;width:320px;height:320px}.ring-two{width:390px;height:390px;border-color:#d51f2a66}.art-number{position:absolute;top:10px;right:22px;font:800 180px/.9 Manrope;color:#ffffff0d}.art-event{position:absolute;top:45px;left:42px;color:#fff;display:flex;flex-direction:column;transform:rotate(-7deg)}.art-event b{font:800 30px/.8 Manrope;letter-spacing:-2px}.art-event span{font-size:9px;letter-spacing:3px;margin-top:9px;color:#f2b5b7}.art-rider{font-size:180px;filter:drop-shadow(0 15px 10px #000);transform:translate(8px,12px) rotate(-9deg);z-index:1}.art-distance{position:absolute;right:26px;bottom:58px;color:#fff;display:flex;align-items:center;gap:7px;z-index:2}.art-distance b{font:800 67px/.8 Manrope;color:#f5c23d}.art-distance span{font-size:9px;line-height:1.2;font-weight:800}.art-date{position:absolute;left:28px;bottom:35px;color:#fff;font:800 20px Manrope;z-index:2}.art-date small{display:block;color:#aaa;font-size:9px;letter-spacing:3px}.event-strip{background:#171719;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:26px max(calc((100% - 1120px)/2),40px);gap:20px}.event-strip div{display:flex;flex-direction:column;gap:8px;border-right:1px solid #ffffff25;padding-left:25px}.event-strip div:first-child{padding-left:0}.event-strip div:last-child{border:0}.event-strip small{font-size:8px;letter-spacing:1.7px;color:#aaa}.event-strip b{font-size:12px;letter-spacing:.4px}.public-section{max-width:1160px;margin:auto;padding:75px 30px 65px}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px}.section-heading h2{font:800 34px Manrope;letter-spacing:-1.5px;margin:10px 0 0}.section-heading p{max-width:380px;color:#777;font-size:12px;line-height:1.7}.category-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.category-card{padding:22px 22px 18px;border:1px solid #e9e8e6;min-height:155px;position:relative;overflow:hidden}.category-card:after{content:'';position:absolute;width:90px;height:90px;border:1px solid #f1d4d6;border-radius:50%;right:-25px;top:15px}.cat-index{float:right;font:700 12px Manrope;color:#c7c4c2}.category-card>small{font-size:8px;letter-spacing:1.5px;color:var(--red);font-weight:800}.category-card h3{font:700 17px Manrope;margin:15px 0 25px}.cat-bottom{border-top:1px solid #eee;padding-top:11px;display:flex;justify-content:space-between;color:#999;font-size:9px}.cat-bottom b{font:800 13px Manrope;color:var(--red)}.public-cta{margin-top:38px;background:#f5f3f1;padding:25px 30px;display:flex;align-items:center;justify-content:space-between}.public-cta div{display:flex;flex-direction:column;gap:5px}.public-cta b{font:700 18px Manrope}.public-cta span{font-size:11px;color:#777}.public-footer{background:#171719;color:#fff;padding:25px max(calc((100% - 1160px)/2),30px);display:flex;align-items:center;justify-content:space-between;gap:20px}.public-footer>span{font-size:9px;color:#999}.auth-layout{max-width:1100px;margin:50px auto 80px;min-height:570px;display:grid;grid-template-columns:1fr 440px;box-shadow:0 20px 70px #0000000b}.auth-aside{background:#191719;color:#fff;padding:70px 55px;position:relative;overflow:hidden}.auth-aside:after{content:'02';position:absolute;right:-25px;bottom:-80px;font:800 300px Manrope;color:#ffffff08}.auth-aside .eyebrow{color:#f17b82}.auth-aside h1{font-size:51px}.auth-aside>p{color:#b2adb0}.auth-aside-foot{position:absolute;bottom:35px;font-size:9px;letter-spacing:2px;color:#a6a0a2}.auth-card{padding:44px 42px;background:#fff}.auth-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}.secure-label{font-size:8px;letter-spacing:1px;color:#999}.auth-card h2{font:800 26px Manrope;letter-spacing:-1px;margin:0 0 7px}.auth-card>.muted{font-size:11px;margin-bottom:27px}.auth-card form{display:flex;flex-direction:column;gap:17px}.form-between{display:flex;justify-content:space-between;align-items:center}.check-label{display:flex;gap:8px;align-items:center;font-size:10px;color:#666}.check-label input{accent-color:var(--red)}.text-button{font-size:10px;color:var(--red);font-weight:700}.auth-divider{display:flex;align-items:center;gap:10px;color:#aaa;font-size:9px;margin:25px 0 7px}.auth-divider:before,.auth-divider:after{content:'';height:1px;background:#eee;flex:1}.back-link{display:block;color:#777;font-size:10px;margin-top:22px}.back-link:hover{color:var(--red)}.registration-wrap{max-width:900px;margin:35px auto 80px;padding:0 25px}.registration-heading{text-align:center;margin:30px auto}.registration-heading h1{font-size:43px;margin:13px}.registration-heading>p{margin:auto}.stepper{display:flex;align-items:center;justify-content:center;gap:15px;margin:35px 0}.step{display:flex;align-items:center;gap:9px;color:#aaa;font-size:10px;font-weight:700}.step b{width:29px;height:29px;border-radius:50%;border:1px solid #ddd;display:grid;place-items:center;font-size:10px}.step.active{color:#222}.step.active b{background:var(--red);color:#fff;border-color:var(--red)}.stepper>i{height:1px;width:70px;background:#e3e1df}.registration-card{background:#fff;border:1px solid #ecebea;padding:30px 35px;box-shadow:0 12px 35px #00000006}.registration-card-title{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;padding-bottom:18px;margin-bottom:23px}.registration-card-title small{font-size:8px;letter-spacing:1.5px;color:var(--red);font-weight:800}.registration-card-title h2{font:700 21px Manrope;margin:5px 0 0}.required-note{font-size:9px;color:#999}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.span-two{grid-column:span 2}.form-hint{font-size:10px;color:#999;background:#f7f6f5;padding:12px}.registration-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:27px}.review-box{text-align:center;padding:25px}.review-icon{width:55px;height:55px;border-radius:50%;background:#e6f5ed;color:var(--green);display:grid;place-items:center;font-size:25px;margin:0 auto 15px}.review-box h3{font:700 21px Manrope}.review-box p{max-width:480px;margin:0 auto;color:#777;font-size:12px;line-height:1.7}.review-warning{background:#fff7e9;padding:13px;margin:20px auto 0;max-width:500px;font-size:10px;color:#8a611e}.track-wrap{min-height:calc(100vh - 78px);display:grid;place-items:center;padding:40px 20px;background:linear-gradient(135deg,#f8f7f6,#fff)}.track-card{background:#fff;padding:48px;width:min(100%,470px);box-shadow:0 15px 55px #0000000b}.track-card h1{font-size:40px;margin:15px 0}.track-card>p{margin-bottom:25px}.track-card form{display:flex;flex-direction:column;gap:17px}.toast{position:fixed;right:25px;bottom:25px;background:#202023;color:#fff;padding:14px 18px;border-radius:4px;font-size:11px;box-shadow:0 8px 30px #0003;z-index:99;max-width:360px}
++/* Admin workspace */
++.admin-shell{min-height:100vh;background:#f5f5f4;display:flex;color:#222}.sidebar{width:250px;background:#171719;color:#fff;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:20}.sidebar-brand{height:76px;display:flex;align-items:center;padding:0 22px;border-bottom:1px solid #ffffff14}.sidebar-brand .brand{font-size:13px}.sidebar-brand .brand-mark{width:32px;height:32px;font-size:21px}.close-menu{display:none;color:#fff;font-size:23px;margin-left:auto}.event-switch{margin:19px 15px 14px;padding:12px;background:#ffffff0c;display:flex;align-items:center;gap:10px;border:1px solid #ffffff12}.event-avatar{width:35px;height:35px;background:var(--red);display:grid;place-items:center;font:800 15px Manrope}.event-switch div{display:flex;flex-direction:column;gap:4px;flex:1}.event-switch b{font-size:10px}.event-switch small{font-size:7px;letter-spacing:1px;color:#aaa}.event-switch>span:last-child{color:#999}.sidebar-nav{padding:0 13px;overflow-y:auto;flex:1}.nav-group{margin:14px 0 21px}.nav-group>small{display:block;color:#777;font-size:8px;letter-spacing:1.5px;font-weight:800;padding:0 10px;margin-bottom:8px}.nav-group button{height:39px;width:100%;display:flex;align-items:center;gap:11px;padding:0 10px;color:#aaa;font-size:10px;text-align:left;border-radius:3px;margin:2px 0}.nav-group button:hover{background:#ffffff0c;color:#fff}.nav-group button.active{background:#d51f2a;color:#fff;font-weight:700}.nav-icon{width:17px;text-align:center;font-size:15px}.nav-group button i{font-style:normal;margin-left:auto;background:#ffffff25;border-radius:10px;padding:2px 7px;font-size:8px}.sidebar-bottom{padding:14px 15px 16px;border-top:1px solid #ffffff16}.connection{font-size:9px;color:#aaa;padding:0 4px 14px}.connection span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#26b47b;margin-right:6px}.profile-mini{display:flex;align-items:center;gap:9px;width:100%;padding:10px 0;border-top:1px solid #ffffff12;text-align:left}.profile-avatar{width:29px;height:29px;border-radius:50%;background:#6d3940;display:grid;place-items:center;font-size:9px;font-weight:700}.profile-mini>span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}.profile-mini b{font-size:10px}.profile-mini small{font-size:8px;color:#999}.profile-mini>span:last-child{color:#999}.logout{font-size:9px;color:#aaa;padding:7px 0}.admin-main{margin-left:250px;min-width:0;flex:1}.admin-topbar{height:65px;background:#fff;border-bottom:1px solid #e9e8e6;display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:10}.breadcrumbs{font-size:8px;letter-spacing:1px;color:#999;font-weight:700}.breadcrumbs span{padding:0 8px;color:#ccc}.breadcrumbs b{color:#343438}.topbar-actions{display:flex;align-items:center;gap:18px}.top-date{font-size:9px;color:#16845b}.icon-button{position:relative;font-size:16px;color:#777}.icon-button i{position:absolute;right:0;top:1px;width:5px;height:5px;background:var(--red);border-radius:50%}.topbar-actions select{border:1px solid #e8e7e5;background:#fff;border-radius:3px;padding:8px;font-size:9px;color:#555}.hamburger{display:none}.page-content{max-width:1400px;margin:auto;padding:32px 35px 25px}.page-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:24px}.page-heading .eyebrow{font-size:8px}.page-heading h1{font:800 26px Manrope;letter-spacing:-1px;margin:6px 0}.page-heading p{font-size:10px;color:#888}.heading-actions{display:flex;align-items:center;gap:10px}.date-chip{border:1px solid #e4e2e0;background:#fff;padding:10px 12px;font-size:9px;color:#666}.welcome-banner{background:#191719;color:#fff;padding:27px 35px;min-height:178px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}.welcome-banner:after{content:'';position:absolute;right:160px;top:-110px;width:350px;height:350px;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 35px #ffffff05,0 0 0 75px #ffffff04}.welcome-banner>div:first-child{position:relative;z-index:1}.welcome-banner span{font-size:8px;letter-spacing:1.8px;color:#e48a8e}.welcome-banner h2{font:800 25px/1.15 Manrope;letter-spacing:-.7px;margin:9px 0}.welcome-banner h2 em{color:#f0525b;font-style:normal}.welcome-banner p{font-size:9px;color:#aaa}.banner-badge{position:relative;z-index:1;width:112px;height:112px;border:1px solid #ffffff30;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-right:35px}.banner-badge span{font-size:8px;letter-spacing:2px}.banner-badge b{font:800 45px/.95 Manrope}.banner-badge small{font-size:7px;letter-spacing:1.5px;color:#aaa;margin-top:6px}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:15px 0}.stat-card{background:#fff;border:1px solid #eeedeb;padding:17px 18px;display:flex;justify-content:space-between;align-items:flex-start;min-height:100px}.stat-card>div{display:flex;flex-direction:column;gap:5px}.stat-card span{font-size:9px;color:#888}.stat-card b{font:800 26px Manrope;letter-spacing:-1px}.stat-card small{font-size:8px;color:#aaa}.stat-card>i{width:30px;height:30px;display:grid;place-items:center;background:#fbecee;color:var(--red);font-style:normal;font-size:14px}.stat-card.green>i{background:#eaf5ef;color:var(--green)}.stat-card.orange>i{background:#fff4e7;color:var(--orange)}.stat-card.dark>i{background:#f0f0f0;color:#333}.dashboard-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin:14px 0}.panel{background:#fff;border:1px solid #eeedeb;padding:20px;margin-bottom:14px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.panel-head h3{font:700 13px Manrope;margin:0 0 5px}.panel-head p{font-size:9px;color:#999;margin:0}.more-button{font-size:9px;color:var(--red);font-weight:700}.bar-list{display:flex;flex-direction:column;gap:13px}.bar-row>div:first-child{display:flex;justify-content:space-between;margin-bottom:6px;font-size:9px}.bar-row>div:first-child span{color:#555}.bar-row>div:first-child b{font-size:9px;color:#777}.bar-track{height:6px;background:#f0efed;overflow:hidden;border-radius:5px}.bar-track i{height:100%;display:block;background:var(--red);border-radius:5px}.attention-panel .counter{background:#fff0ef;color:var(--red);padding:5px 8px;font-size:9px}.attention-panel>button{display:flex;align-items:center;width:100%;padding:11px 0;border-top:1px solid #f0efed;text-align:left;gap:10px}.attention-icon{width:29px;height:29px;display:grid;place-items:center;font-size:13px}.orange-icon{background:#fff4e7;color:var(--orange)}.red-icon{background:#fff0ef;color:var(--red)}.dark-icon{background:#f1f1f1;color:#555}.attention-panel>button>span:nth-child(2){display:flex;flex-direction:column;gap:4px;flex:1}.attention-panel b{font-size:9px}.attention-panel small{font-size:8px;color:#999}.attention-panel>button>i{font-style:normal;color:#aaa}.recent-panel{padding-bottom:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}th{font-size:8px;letter-spacing:.6px;text-transform:uppercase;color:#999;font-weight:700;background:#faf9f8;padding:11px 12px;border-bottom:1px solid #ecebea}td{font-size:9px;color:#555;padding:12px;border-bottom:1px solid #f0efed}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fcfbfa}.status{display:inline-block;border-radius:20px;padding:5px 8px;font-size:8px;font-weight:700;background:#fff4e5;color:#ad741f;white-space:nowrap}.status.success{background:#eaf6ef;color:#16845b}.status.danger{background:#fff0ef;color:#c4313a}.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:17px;flex-wrap:wrap}.search-box{height:37px;border:1px solid #e6e4e2;display:flex;align-items:center;gap:9px;padding:0 11px;flex:1;min-width:210px;color:#999}.search-box input{border:0;outline:0;flex:1;font-size:10px;min-width:0}.toolbar select{height:37px;border:1px solid #e6e4e2;background:#fff;padding:0 10px;font-size:9px;color:#666}.toolbar .btn{padding:10px 13px}.compact-stats{grid-template-columns:repeat(3,1fr);margin-top:0}.category-admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.category-admin{border:1px solid #eeedeb;padding:16px}.category-admin-top{display:flex;align-items:center;justify-content:space-between}.prefix-box{width:29px;height:29px;display:grid;place-items:center;background:#fff0ef;color:var(--red);font:800 13px Manrope}.category-admin h3{font:700 12px Manrope;margin:14px 0 5px}.category-admin>small{font-size:8px;color:#999}.capacity-line{display:flex;justify-content:space-between;margin:18px 0 7px;font-size:8px;color:#888}.capacity-line b{color:#555}.category-admin button{margin-top:14px;color:var(--red);font-size:9px;font-weight:700}.notice-box{margin-top:17px;background:#fff8eb;border:1px solid #f5e9d2;color:#89682f;padding:12px;font-size:9px;line-height:1.6}.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.report-card{background:#fff;border:1px solid #eeedeb;padding:20px;min-height:190px;display:flex;flex-direction:column;align-items:flex-start}.report-icon{width:34px;height:34px;display:grid;place-items:center;background:#fff0ef;color:var(--red);font-size:16px}.report-card h3{font:700 12px Manrope;margin:15px 0 6px}.report-card p{font-size:9px;color:#888;line-height:1.6;margin:0 0 12px}.report-card small{font-size:8px;color:#aaa;margin-top:auto}.report-card button{color:var(--red);font-size:9px;font-weight:700;margin-top:13px}.my-registration{max-width:620px;margin:auto;padding:20px 10px}.my-registration h2{font:800 25px Manrope;margin:10px 0 5px}.my-registration>p{font-size:11px;color:#888}.my-bib{margin:25px 0;background:#191719;color:#fff;padding:20px;text-align:center;display:flex;flex-direction:column;align-items:center}.my-bib small{font-size:8px;letter-spacing:2px;color:#aaa}.my-bib b{font:800 45px Manrope;color:#f5c23d}.my-bib span{font-size:9px;letter-spacing:1.5px}.timeline{border-left:2px solid #eee;margin:25px 0 25px 10px;padding-left:23px;display:flex;flex-direction:column;gap:21px}.timeline>div{position:relative;display:flex;flex-direction:column;gap:5px}.timeline>div:before{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:#ddd;left:-29px;top:2px}.timeline>div.done:before{background:var(--green)}.timeline b{font-size:10px}.timeline small{font-size:9px;color:#999}.receipt-panel{display:flex;flex-direction:column;align-items:center}.receipt{width:min(100%,420px);border:1px dashed #ccc;padding:28px;text-align:center}.receipt .brand{justify-content:center;margin-bottom:25px}.receipt-label{font-size:8px;letter-spacing:1.5px;color:#999}.receipt h2{font:800 20px Manrope;margin:10px 0}.receipt-bib{background:#191719;color:#f5c23d;font:800 43px Manrope;padding:9px;margin:18px 0}.receipt h3{font:700 17px Manrope;margin:5px}.receipt>p{font-size:10px;color:#777}.receipt-data{display:grid;grid-template-columns:1fr 1fr;gap:13px;text-align:left;margin:22px 0;padding:15px 0;border-top:1px solid #eee;border-bottom:1px solid #eee}.receipt-data span{font-size:8px;color:#999;display:flex;flex-direction:column;gap:5px}.receipt-data b{font-size:9px;color:#333}.receipt>small{font-size:8px;color:#999;line-height:1.6;display:block}.receipt-panel>.btn{margin-top:15px}.promo-panel{display:grid;grid-template-columns:280px 1fr;gap:35px;align-items:center;padding:30px}.promo-preview{min-height:410px;background:linear-gradient(145deg,#1a1718,#5e1118 58%,#171719);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:20px;text-align:center}.promo-preview:before{content:'';position:absolute;width:250px;height:250px;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}.promo-preview>span{font-size:9px;letter-spacing:3px;z-index:1}.promo-rider{font-size:100px;z-index:1;margin:10px}.promo-preview>b{font:800 28px/.95 Manrope;z-index:1}.promo-preview>i{font-style:normal;font-size:8px;letter-spacing:1px;background:var(--red);padding:7px 10px;margin:12px;z-index:1}.promo-preview>strong{font:800 34px Manrope;color:#f5c23d;z-index:1}.promo-preview>small{font-size:8px;letter-spacing:1px;z-index:1}.promo-info h2{font:800 27px/1.15 Manrope;margin:12px 0}.promo-info p{font-size:11px;color:#888;line-height:1.7;max-width:440px}.admin-footer{display:flex;justify-content:space-between;color:#aaa;font-size:8px;padding:15px 0}.hamburger{font-size:17px;color:#555}
++@media(max-width:1050px){.sidebar{width:225px}.admin-main{margin-left:225px}.page-content{padding:25px 22px}.category-admin-grid{grid-template-columns:repeat(2,1fr)}.report-grid{grid-template-columns:repeat(2,1fr)}.landing-hero{padding:45px 30px}.hero-copy h1{font-size:49px}.auth-layout{margin:30px 20px;grid-template-columns:1fr 400px}}
++@media(max-width:760px){.public-nav{height:65px;padding:0 18px}.public-nav nav{gap:13px}.public-nav nav a{display:none}.brand{font-size:13px}.landing-hero{grid-template-columns:1fr;padding:42px 22px 30px;gap:28px}.hero-copy h1{font-size:48px}.hero-art{height:310px}.art-rider{font-size:135px}.art-number{font-size:130px}.event-strip{grid-template-columns:1fr 1fr;padding:22px;gap:20px}.event-strip div{padding-left:10px;border:0}.public-section{padding:50px 20px}.section-heading{display:block}.section-heading p{margin-top:12px}.category-cards{grid-template-columns:1fr 1fr}.public-footer{flex-wrap:wrap;padding:22px}.public-footer>span:last-child{display:none}.auth-layout{display:block;margin:20px}.auth-aside{padding:35px;min-height:260px}.auth-aside h1{font-size:38px}.auth-aside-foot{bottom:20px}.auth-card{padding:30px 25px}.registration-heading h1{font-size:35px}.registration-card{padding:22px 18px}.form-grid{grid-template-columns:1fr}.span-two{grid-column:span 1}.stepper{gap:7px}.step{gap:5px;font-size:8px}.stepper>i{width:20px}.track-card{padding:30px 22px}.admin-shell{display:block}.sidebar{transform:translateX(-100%);transition:transform .25s;width:260px}.sidebar.sidebar-open{transform:translateX(0);box-shadow:15px 0 40px #0005}.close-menu{display:block}.admin-main{margin-left:0}.admin-topbar{height:58px;padding:0 15px}.hamburger{display:block}.breadcrumbs{font-size:7px}.topbar-actions{gap:9px}.top-date{display:none}.topbar-actions select{max-width:135px;font-size:8px}.page-content{padding:22px 14px}.page-heading{align-items:flex-start;gap:12px}.page-heading h1{font-size:21px}.heading-actions .date-chip{display:none}.welcome-banner{padding:23px;min-height:160px}.welcome-banner h2{font-size:21px}.banner-badge{width:75px;height:75px;margin:0}.banner-badge b{font-size:32px}.stats-grid{grid-template-columns:1fr 1fr;gap:8px}.stat-card{padding:13px;min-height:90px}.stat-card b{font-size:23px}.dashboard-grid{grid-template-columns:1fr}.panel{padding:15px}.compact-stats{grid-template-columns:1fr 1fr}.category-admin-grid,.report-grid{grid-template-columns:1fr 1fr}.promo-panel{grid-template-columns:1fr;padding:18px}.promo-preview{max-width:300px;width:100%;margin:auto}.admin-footer{font-size:7px}.toolbar{gap:7px}.toolbar .search-box{flex-basis:100%}}
++@media(max-width:430px){.public-nav nav{gap:8px}.nav-login{padding:9px;font-size:9px}.category-cards{grid-template-columns:1fr}.hero-copy h1{font-size:42px}.hero-actions{flex-direction:column;align-items:stretch}.category-admin-grid,.report-grid{grid-template-columns:1fr}.stepper span{max-width:70px}.stepper>i{width:12px}.registration-actions .btn{flex:1}.page-heading{display:block}.heading-actions{margin-top:12px}.compact-stats{grid-template-columns:1fr 1fr}.stat-card span{font-size:8px}.topbar-actions select{max-width:112px}.breadcrumbs{letter-spacing:0}.banner-badge{display:none}}
+diff --git a/src/App.tsx b/src/App.tsx
+index 9ca8e8d..a0acdec 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,122 +1,102 @@
+-import { useState } from 'react'
+-import heroImg from './assets/hero.png'
+-import reactLogo from './assets/react.svg'
+-import viteLogo from './assets/vite.svg'
++import { useMemo, useState } from 'react'
+ import './App.css'
+ 
+-function App() {
+-  const [count, setCount] = useState(0)
++type View = 'home' | 'login' | 'register' | 'track' | 'dashboard' | 'requests' | 'participants' | 'categories' | 'bibs' | 'payments' | 'kits' | 'reports' | 'users' | 'audit' | 'my-registration' | 'receipt' | 'promo'
++type Role = 'Administrador' | 'Operador de inscripciones' | 'Responsable de pagos' | 'Responsable de entrega' | 'Comité'
+ 
+-  return (
+-    <>
+-      <section id="center">
+-        <div className="hero">
+-          <img src={heroImg} className="base" width="170" height="179" alt="" />
+-          <img src={reactLogo} className="framework" alt="React logo" />
+-          <img src={viteLogo} className="vite" alt="Vite logo" />
+-        </div>
+-        <div>
+-          <h1>Get started</h1>
+-          <p>
+-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+-          </p>
+-        </div>
+-        <button
+-          type="button"
+-          className="counter"
+-          onClick={() => setCount((count) => count + 1)}
+-        >
+-          Count is {count}
+-        </button>
+-      </section>
++const categories = [
++  { name: 'Élite varonil', mode: 'Varonil', prefix: 'A', range: '001–050', enrolled: 38, capacity: 50 },
++  { name: 'Intermedio varonil', mode: 'Varonil', prefix: 'B', range: '001–080', enrolled: 64, capacity: 80 },
++  { name: 'Principiante varonil', mode: 'Varonil', prefix: 'C', range: '001–100', enrolled: 72, capacity: 100 },
++  { name: 'Veteranos varonil 60+', mode: 'Varonil', prefix: 'D', range: '001–040', enrolled: 21, capacity: 40 },
++  { name: 'Intermedio femenil', mode: 'Femenil', prefix: 'E', range: '001–060', enrolled: 31, capacity: 60 },
++  { name: 'Principiante femenil', mode: 'Femenil', prefix: 'F', range: '001–060', enrolled: 27, capacity: 60 },
++]
++const people = [
++  ['Carlos Mendoza', 'B-024', 'Intermedio varonil', 'Confirmada', 'Validado'],
++  ['Mariana López', 'E-018', 'Intermedio femenil', 'Dorsal asignado', 'Pendiente'],
++  ['Jorge Sánchez', 'C-052', 'Principiante varonil', 'En revisión', 'Pendiente'],
++  ['Ana Martínez', 'F-011', 'Principiante femenil', 'Confirmada', 'Validado'],
++  ['Roberto Díaz', '—', 'Élite varonil', 'Solicitud recibida', 'Pendiente'],
++]
++const menu: { id: View; label: string; icon: string; group: string }[] = [
++  { id: 'dashboard', label: 'Resumen general', icon: '▦', group: 'GENERAL' },
++  { id: 'requests', label: 'Solicitudes', icon: '▤', group: 'GENERAL' },
++  { id: 'participants', label: 'Participantes', icon: '♙', group: 'GENERAL' },
++  { id: 'categories', label: 'Categorías y cupos', icon: '◈', group: 'CONFIGURACIÓN' },
++  { id: 'bibs', label: 'Dorsales', icon: '▣', group: 'CONFIGURACIÓN' },
++  { id: 'payments', label: 'Pagos', icon: '$', group: 'OPERACIÓN' },
++  { id: 'kits', label: 'Entrega de kits', icon: '□', group: 'OPERACIÓN' },
++  { id: 'reports', label: 'Reportes', icon: '▥', group: 'OPERACIÓN' },
++  { id: 'users', label: 'Usuarios y roles', icon: '♧', group: 'SISTEMA' },
++  { id: 'audit', label: 'Bitácora', icon: '◷', group: 'SISTEMA' },
++]
+ 
+-      <div className="ticks"></div>
++function Brand({ light = false }: { light?: boolean }) {
++  return <div className={`brand ${light ? 'brand-light' : ''}`}><span className="brand-mark">C</span><span><b>CICLO</b>REGISTRO<small>PLATAFORMA DE EVENTO</small></span></div>
++}
++function Status({ children }: { children: string }) {
++  const cls = children.toLowerCase().includes('valid') || children.toLowerCase().includes('confirm') || children.toLowerCase().includes('asignado') || children.toLowerCase().includes('entregado') ? 'success' : children.toLowerCase().includes('rechaz') || children.toLowerCase().includes('cancel') ? 'danger' : 'warning'
++  return <span className={`status ${cls}`}>{children}</span>
++}
++function Field({ label, placeholder, type = 'text', required = false }: { label: string; placeholder?: string; type?: string; required?: boolean }) {
++  return <label className="field"><span>{label}{required && <i> *</i>}</span><input type={type} placeholder={placeholder ?? label} /></label>
++}
++function App() {
++  const [view, setView] = useState<View>('home')
++  const [role, setRole] = useState<Role>('Administrador')
++  const [mobileMenu, setMobileMenu] = useState(false)
++  const [notice, setNotice] = useState('')
++  const [search, setSearch] = useState('')
++  const [selectedCategory, setSelectedCategory] = useState('Todas las categorías')
++  const [filter, setFilter] = useState('Todos')
++  const [registerStep, setRegisterStep] = useState(1)
++  const filteredPeople = useMemo(() => people.filter(p => (p.join(' ').toLowerCase().includes(search.toLowerCase())) && (selectedCategory === 'Todas las categorías' || p[2] === selectedCategory) && (filter === 'Todos' || p[3] === filter)), [search, selectedCategory, filter])
++  const go = (next: View) => { setView(next); setNotice(''); setMobileMenu(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }
++  const toast = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(''), 2800) }
+ 
+-      <section id="next-steps">
+-        <div id="docs">
+-          <svg className="icon" role="presentation" aria-hidden="true">
+-            <use href="/icons.svg#documentation-icon"></use>
+-          </svg>
+-          <h2>Documentation</h2>
+-          <p>Your questions, answered</p>
+-          <ul>
+-            <li>
+-              <a href="https://vite.dev/" target="_blank">
+-                <img className="logo" src={viteLogo} alt="" />
+-                Explore Vite
+-              </a>
+-            </li>
+-            <li>
+-              <a href="https://react.dev/" target="_blank">
+-                <img className="button-icon" src={reactLogo} alt="" />
+-                Learn more
+-              </a>
+-            </li>
+-          </ul>
+-        </div>
+-        <div id="social">
+-          <svg className="icon" role="presentation" aria-hidden="true">
+-            <use href="/icons.svg#social-icon"></use>
+-          </svg>
+-          <h2>Connect with us</h2>
+-          <p>Join the Vite community</p>
+-          <ul>
+-            <li>
+-              <a href="https://github.com/vitejs/vite" target="_blank">
+-                <svg
+-                  className="button-icon"
+-                  role="presentation"
+-                  aria-hidden="true"
+-                >
+-                  <use href="/icons.svg#github-icon"></use>
+-                </svg>
+-                GitHub
+-              </a>
+-            </li>
+-            <li>
+-              <a href="https://chat.vite.dev/" target="_blank">
+-                <svg
+-                  className="button-icon"
+-                  role="presentation"
+-                  aria-hidden="true"
+-                >
+-                  <use href="/icons.svg#discord-icon"></use>
+-                </svg>
+-                Discord
+-              </a>
+-            </li>
+-            <li>
+-              <a href="https://x.com/vite_js" target="_blank">
+-                <svg
+-                  className="button-icon"
+-                  role="presentation"
+-                  aria-hidden="true"
+-                >
+-                  <use href="/icons.svg#x-icon"></use>
+-                </svg>
+-                X.com
+-              </a>
+-            </li>
+-            <li>
+-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
+-                <svg
+-                  className="button-icon"
+-                  role="presentation"
+-                  aria-hidden="true"
+-                >
+-                  <use href="/icons.svg#bluesky-icon"></use>
+-                </svg>
+-                Bluesky
+-              </a>
+-            </li>
+-          </ul>
+-        </div>
+-      </section>
++  if (view === 'home' || view === 'login' || view === 'register' || view === 'track') {
++    return <div className="public-shell">
++      <header className="public-nav"><Brand /><nav><button onClick={() => go('home')}>Inicio</button><a href="#event-info" onClick={() => go('home')}>El evento</a><a href="#categories" onClick={() => go('home')}>Categorías</a><button className="nav-login" onClick={() => go('login')}>Iniciar sesión <span>↗</span></button></nav></header>
++      {view === 'home' && <>
++        <main className="landing-hero"><div className="hero-copy"><span className="eyebrow"><span className="live-dot"/> INSCRIPCIONES DEL EVENTO</span><h1>El reto comienza<br/>con <em>un registro.</em></h1><p>Prepárate para vivir la emoción del ciclismo. Registra tu participación en el 2.º Reto Bike Izúcar 2026 y forma parte de esta gran experiencia.</p><div className="hero-actions"><button className="btn btn-red" onClick={() => go('register')}>Inscribirme ahora <span>→</span></button><button className="btn btn-outline" onClick={() => go('track')}>Consultar mi inscripción</button></div><div className="hero-note"><span>✓</span> Registro en línea · Consulta tu folio cuando quieras</div></div><div className="hero-art"><div className="art-glow"/><div className="art-ring ring-one"/><div className="art-ring ring-two"/><div className="art-number">02</div><div className="art-event"><b>RETO<br/>BIKE</b><span>IZÚCAR 2026</span></div><div className="art-rider">🚵</div><div className="art-distance"><b>40</b><span>KM<br/>DE RETO</span></div><div className="art-date">29 NOV <small>2026</small></div></div></main>
++        <section className="event-strip" id="event-info"><div><small>FECHA</small><b>29 NOVIEMBRE 2026</b></div><div><small>RECORRIDO</small><b>40 KILÓMETROS</b></div><div><small>PUNTO DE REUNIÓN</small><b>ZÓCALO DE IZÚCAR</b></div><div><small>CUOTA ANUNCIADA</small><b>$100 MXN</b></div></section>
++        <section className="public-section" id="categories"><div className="section-heading"><div><span className="eyebrow">COMPITE A TU MANERA</span><h2>Categorías del reto</h2></div><p>Encuentra la categoría que corresponde a tu modalidad. Los rangos de edad y cupos serán configurados por la organización.</p></div><div className="category-cards">{categories.map((c, i) => <article className="category-card" key={c.name}><span className="cat-index">0{i + 1}</span><small>{c.mode.toUpperCase()}</small><h3>{c.name}</h3><div className="cat-bottom"><span>Premiación publicada</span><b>{c.prefix}</b></div></article>)}</div><div className="public-cta"><div><b>¿Listo para formar parte del reto?</b><span>Completa tu registro y guarda tu folio.</span></div><button className="btn btn-red" onClick={() => go('register')}>Comenzar inscripción →</button></div></section>
++        <footer className="public-footer"><Brand light/><span>© 2026 CICLOREGISTRO PWA · 2.º Reto Bike Izúcar</span><span>Una sola plataforma para organizar mejor la experiencia del ciclista.</span></footer>
++      </>}
++      {view === 'login' && <main className="auth-layout"><div className="auth-aside"><span className="eyebrow">ACCESO A LA PLATAFORMA</span><h1>Tu evento,<br/><em>bajo control.</em></h1><p>Ingresa para consultar tu inscripción o acceder a las herramientas de organización.</p><div className="auth-aside-foot">02 / RETO BIKE IZÚCAR 2026</div></div><div className="auth-card"><div className="auth-card-head"><Brand/><span className="secure-label">ACCESO SEGURO</span></div><h2>Bienvenido de vuelta</h2><p className="muted">Ingresa tus datos para continuar.</p><form onSubmit={e => { e.preventDefault(); toast('Vista de demostración: la autenticación se conectará en una siguiente fase.') }}><Field label="Correo electrónico" placeholder="nombre@correo.com" type="email" required/><Field label="Contraseña" placeholder="Ingresa tu contraseña" type="password" required/><div className="form-between"><label className="check-label"><input type="checkbox"/> Recordarme</label><button type="button" className="text-button" onClick={() => toast('La recuperación de contraseña se habilitará con el backend.')}>¿Olvidaste tu contraseña?</button></div><button className="btn btn-red btn-full">Iniciar sesión <span>→</span></button></form><div className="auth-divider"><span>¿Aún no tienes inscripción?</span></div><button className="btn btn-outline btn-full" onClick={() => go('register')}>Realizar mi inscripción</button><button className="back-link" onClick={() => go('home')}>← Volver al inicio</button></div></main>}
++      {view === 'register' && <main className="registration-wrap"><button className="back-link" onClick={() => go('home')}>← Volver al inicio</button><div className="registration-heading"><span className="eyebrow">2.º RETO BIKE IZÚCAR 2026</span><h1>Tu lugar en la salida<br/><em>comienza aquí.</em></h1><p>Completa tus datos para solicitar tu inscripción. Los campos marcados son obligatorios.</p></div><div className="stepper"><div className={registerStep >= 1 ? 'step active' : 'step'}><b>01</b><span>Datos personales</span></div><i/><div className={registerStep >= 2 ? 'step active' : 'step'}><b>02</b><span>Datos deportivos</span></div><i/><div className={registerStep >= 3 ? 'step active' : 'step'}><b>03</b><span>Confirmación</span></div></div><div className="registration-card"><div className="registration-card-title"><div><small>PASO {registerStep} DE 3</small><h2>{registerStep === 1 ? 'Información personal' : registerStep === 2 ? 'Información deportiva' : 'Revisa tu solicitud'}</h2></div><span className="required-note">* Obligatorio</span></div>{registerStep === 1 && <div className="form-grid"><Field label="Nombre(s)" placeholder="Tu nombre" required/><Field label="Apellidos" placeholder="Tus apellidos" required/><Field label="Fecha de nacimiento" type="date" required/><Field label="Teléfono" placeholder="10 dígitos" required/><Field label="Correo electrónico" placeholder="nombre@correo.com" type="email" required/><Field label="Nombre de contacto de emergencia" placeholder="Nombre completo" required/><Field label="Teléfono de emergencia" placeholder="Teléfono de contacto" required/></div>}{registerStep === 2 && <div className="form-grid"><Field label="Club o equipo" placeholder="Nombre de tu equipo (opcional)"/><label className="field"><span>Modalidad *</span><select><option>Selecciona una modalidad</option><option>Varonil</option><option>Femenil</option></select></label><label className="field span-two"><span>Categoría solicitada *</span><select><option>Selecciona tu categoría</option>{categories.map(c => <option key={c.name}>{c.name}</option>)}</select></label><div className="form-hint span-two">La categoría definitiva dependerá de las reglas de edad y elegibilidad que configure la organización.</div><label className="check-label span-two"><input type="checkbox"/> Acepto el aviso de privacidad y autorizo el uso de mis datos para gestionar mi inscripción.</label></div>}{registerStep === 3 && <div className="review-box"><div className="review-icon">✓</div><h3>Tu información está lista</h3><p>Al enviar, se generará una solicitud con folio para que puedas consultar su estado. Esto todavía no confirma el pago ni asigna un dorsal.</p><div className="review-warning">La inscripción quedará como <b>Solicitud recibida</b> y estará sujeta a revisión.</div></div>}<div className="registration-actions">{registerStep > 1 && <button className="btn btn-outline" onClick={() => setRegisterStep(s => s - 1)}>← Anterior</button>}<button className="btn btn-red" onClick={() => registerStep < 3 ? setRegisterStep(s => s + 1) : toast('Solicitud de demostración enviada. La API se conectará en la siguiente fase.')}>{registerStep === 3 ? 'Enviar solicitud →' : 'Continuar →'}</button></div></div></main>}
++      {view === 'track' && <main className="track-wrap"><div className="track-card"><span className="eyebrow">SEGUIMIENTO DE INSCRIPCIÓN</span><h1>Consulta tu <em>folio.</em></h1><p>Ingresa el folio de tu solicitud para revisar el estado de tu inscripción.</p><form onSubmit={e => { e.preventDefault(); toast('Consulta de demostración: se mostrarán datos al conectar la API.') }}><Field label="Folio de inscripción" placeholder="Ej. CR-2026-0001" required/><Field label="Correo electrónico registrado" placeholder="nombre@correo.com" type="email" required/><button className="btn btn-red btn-full">Consultar inscripción →</button></form><button className="back-link" onClick={() => go('home')}>← Volver al inicio</button></div></main>}
++      {notice && <div className="toast">{notice}</div>}
++    </div>
++  }
+ 
+-      <div className="ticks"></div>
+-      <section id="spacer"></section>
+-    </>
+-  )
+-}
++  const activeItem = menu.find(item => item.id === view)
++  const pageTitle: Record<string, string> = { dashboard: 'Resumen general', requests: 'Solicitudes de inscripción', participants: 'Participantes', categories: 'Categorías y cupos', bibs: 'Control de dorsales', payments: 'Control de pagos', kits: 'Entrega de kits y dorsales', reports: 'Reportes y exportaciones', users: 'Usuarios y permisos', audit: 'Bitácora de actividad', 'my-registration': 'Mi inscripción', receipt: 'Comprobante digital', promo: 'Imagen promocional' }
++  const title = pageTitle[view] ?? 'Resumen general'
++  const statCards = view === 'dashboard' ? [['248', 'Solicitudes recibidas', '+12 esta semana', 'red'], ['186', 'Inscripciones confirmadas', '75% del total', 'green'], ['32', 'Pendientes de revisión', 'Requieren atención', 'orange'], ['142', 'Pagos validados', '$14,200 MXN', 'dark']] : []
++  const renderTable = (rows: string[][], headers: string[]) => <div className="table-wrap"><table><thead><tr>{headers.map(h => <th key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j}>{j === row.length - 1 || (cell === 'Confirmada' || cell === 'En revisión' || cell === 'Dorsal asignado' || cell === 'Validado' || cell === 'Pendiente') ? <Status>{cell}</Status> : cell}</td>)}</tr>)}</tbody></table></div>
+ 
++  return <div className="admin-shell">
++    <aside className={`sidebar ${mobileMenu ? 'sidebar-open' : ''}`}><div className="sidebar-brand"><Brand light/><button className="close-menu" onClick={() => setMobileMenu(false)}>×</button></div><div className="event-switch"><span className="event-avatar">02</span><div><b>2.º Reto Bike Izúcar</b><small>EVENTO ACTIVO · 2026</small></div><span>⌄</span></div><div className="sidebar-nav">{['GENERAL', 'CONFIGURACIÓN', 'OPERACIÓN', 'SISTEMA'].map(group => <div className="nav-group" key={group}><small>{group}</small>{menu.filter(item => item.group === group).map(item => <button key={item.id} className={view === item.id ? 'active' : ''} onClick={() => go(item.id)}><span className="nav-icon">{item.icon}</span>{item.label}{item.id === 'requests' && <i>8</i>}</button>)}</div>)}</div><div className="sidebar-bottom"><div className="connection"><span/> Conexión local activa</div><button className="profile-mini" onClick={() => go('users')}><span className="profile-avatar">EB</span><span><b>Enrique Báez</b><small>{role}</small></span><span>···</span></button><button className="logout" onClick={() => go('home')}>↪ Cerrar sesión</button></div></aside>
++    <main className="admin-main"><header className="admin-topbar"><button className="hamburger" onClick={() => setMobileMenu(v => !v)}>☰</button><div className="breadcrumbs">CICLOREGISTRO <span>/</span> {activeItem?.group ?? 'PARTICIPANTE'} <span>/</span> <b>{title.toUpperCase()}</b></div><div className="topbar-actions"><span className="top-date">● Evento activo</span><button className="icon-button" onClick={() => toast('No tienes notificaciones nuevas.')}>♧<i/></button><select value={role} onChange={e => setRole(e.target.value as Role)} aria-label="Cambiar rol de demostración"><option>Administrador</option><option>Operador de inscripciones</option><option>Responsable de pagos</option><option>Responsable de entrega</option><option>Comité</option></select></div></header>
++      <div className="page-content"><div className="page-heading"><div><span className="eyebrow">PANEL DE CONTROL / 2026</span><h1>{title}</h1><p>{view === 'dashboard' ? 'Aquí tienes un resumen de la operación del evento.' : 'Administra y consulta la información del 2.º Reto Bike Izúcar 2026.'}</p></div><div className="heading-actions"><span className="date-chip">◷ 29 NOV 2026</span>{view === 'requests' && <button className="btn btn-red" onClick={() => toast('Formulario de nueva solicitud próximamente.')}>＋ Nueva solicitud</button>}{view === 'participants' && <button className="btn btn-red" onClick={() => toast('Alta manual de participante próximamente.')}>＋ Agregar participante</button>}</div></div>
++      {view === 'dashboard' && <><div className="welcome-banner"><div><span>BIENVENIDO DE NUEVO, ENRIQUE</span><h2>La organización empieza<br/>con una buena <em>vista general.</em></h2><p>Consulta el avance de inscripciones y mantén cada operación bajo control.</p></div><div className="banner-badge"><span>RETO</span><b>02</b><small>IZÚCAR · 2026</small></div></div><div className="stats-grid">{statCards.map(s => <article className={`stat-card ${s[3]}`} key={s[1]}><div><span>{s[1]}</span><b>{s[0]}</b><small>{s[2]}</small></div><i>{s[3] === 'red' ? '▤' : s[3] === 'green' ? '✓' : s[3] === 'orange' ? '◷' : '$'}</i></article>)}</div><div className="dashboard-grid"><section className="panel chart-panel"><div className="panel-head"><div><h3>Inscripciones por categoría</h3><p>Ocupación actual de los cupos configurados</p></div><button className="more-button" onClick={() => go('categories')}>Ver categorías ↗</button></div><div className="bar-list">{categories.map(c => <div className="bar-row" key={c.name}><div><span>{c.name}</span><b>{c.enrolled}/{c.capacity}</b></div><div className="bar-track"><i style={{ width: `${c.enrolled / c.capacity * 100}%` }}/></div></div>)}</div></section><section className="panel attention-panel"><div className="panel-head"><div><h3>Requieren atención</h3><p>Tareas pendientes de operación</p></div><span className="counter">08</span></div><button onClick={() => go('requests')}><span className="attention-icon orange-icon">◷</span><span><b>Solicitudes por revisar</b><small>8 registros pendientes</small></span><i>→</i></button><button onClick={() => go('payments')}><span className="attention-icon red-icon">$</span><span><b>Pagos por validar</b><small>14 pagos pendientes</small></span><i>→</i></button><button onClick={() => go('kits')}><span className="attention-icon dark-icon">□</span><span><b>Kits por entregar</b><small>44 participantes</small></span><i>→</i></button></section></div><section className="panel recent-panel"><div className="panel-head"><div><h3>Registros recientes</h3><p>Últimas solicitudes recibidas</p></div><button className="more-button" onClick={() => go('requests')}>Ver todas →</button></div>{renderTable(people.slice(0, 4), ['Participante', 'Dorsal', 'Categoría', 'Inscripción', 'Pago'])}</section></>}
++      {view === 'requests' && <section className="panel"><div className="toolbar"><div className="search-box">⌕ <input placeholder="Buscar por nombre, folio o correo..." value={search} onChange={e => setSearch(e.target.value)}/></div><select value={filter} onChange={e => setFilter(e.target.value)}><option>Todos</option><option>Solicitud recibida</option><option>En revisión</option><option>Confirmada</option></select><button className="btn btn-outline" onClick={() => toast('Filtros aplicados.')}>Filtrar</button></div>{renderTable(filteredPeople.map((p, i) => [`CR-2026-00${i + 21}`, p[0], p[2], p[3], p[4], 'Ver detalle →']), ['Folio', 'Participante', 'Categoría', 'Estado', 'Pago', 'Acción'])}</section>}
++      {view === 'participants' && <section className="panel"><div className="toolbar"><div className="search-box">⌕ <input placeholder="Buscar participante..." value={search} onChange={e => setSearch(e.target.value)}/></div><select value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)}><option>Todas las categorías</option>{categories.map(c => <option key={c.name}>{c.name}</option>)}</select><button className="btn btn-outline" onClick={() => toast('Se preparará la exportación de participantes.')}>↓ Exportar</button></div>{renderTable(filteredPeople.map((p, i) => [`${i + 1}`.padStart(3, '0'), p[0], p[1], p[2], p[3], '⋯']), ['#', 'Nombre completo', 'Dorsal', 'Categoría', 'Estado', 'Más'])}</section>}
++      {view === 'categories' && <><div className="stats-grid compact-stats"><article className="stat-card"><div><span>Categorías activas</span><b>06</b><small>Varonil y femenil</small></div></article><article className="stat-card green"><div><span>Participantes registrados</span><b>253</b><small>En todas las categorías</small></div></article><article className="stat-card orange"><div><span>Cupos disponibles</span><b>147</b><small>Según configuración demo</small></div></article></div><section className="panel"><div className="panel-head"><div><h3>Configuración de categorías</h3><p>Los cupos y rangos mostrados son datos de demostración, no cifras oficiales.</p></div><button className="btn btn-red" onClick={() => toast('Formulario para crear categoría próximamente.')}>＋ Nueva categoría</button></div><div className="category-admin-grid">{categories.map(c => <article className="category-admin" key={c.name}><div className="category-admin-top"><span className="prefix-box">{c.prefix}</span><Status>Activa</Status></div><h3>{c.name}</h3><small>{c.mode} · Prefijo {c.prefix} · Dorsales {c.range}</small><div className="capacity-line"><span>Ocupación de cupo</span><b>{c.enrolled} / {c.capacity}</b></div><div className="bar-track"><i style={{ width: `${c.enrolled / c.capacity * 100}%` }}/></div><button onClick={() => toast(`Editar ${c.name}: configuración visual de demostración.`)}>Editar configuración →</button></article>)}</div></section></>}
++      {view === 'bibs' && <><section className="stats-grid compact-stats"><article className="stat-card"><div><span>Dorsales asignados</span><b>186</b><small>De todos los rangos</small></div></article><article className="stat-card green"><div><span>Dorsales disponibles</span><b>144</b><small>En rangos de demostración</small></div></article><article className="stat-card orange"><div><span>Rangos por agotarse</span><b>02</b><small>Requieren seguimiento</small></div></article></section><section className="panel"><div className="panel-head"><div><h3>Rangos de dorsales</h3><p>Prefijos y rangos configurados por categoría.</p></div><button className="btn btn-red" onClick={() => toast('Configuración de rango próximamente.')}>＋ Configurar rango</button></div>{renderTable(categories.map(c => [c.name, c.prefix, c.range, `${c.enrolled}`, `${c.capacity - c.enrolled}`, 'Editar']), ['Categoría', 'Prefijo', 'Rango autorizado', 'Asignados', 'Disponibles', 'Acción'])}<div className="notice-box">ⓘ La asignación definitiva de dorsales deberá realizarse desde el servidor mediante una transacción para evitar duplicados.</div></section></>}
++      {view === 'payments' && <section className="panel"><div className="panel-head"><div><h3>Registro de pagos</h3><p>La validación se realiza manualmente por personal autorizado.</p></div><button className="btn btn-outline" onClick={() => toast('Exportación de pagos próximamente.')}>↓ Exportar pagos</button></div><div className="stats-grid compact-stats"><article className="stat-card"><div><span>Pagos validados</span><b>142</b><small>$14,200 MXN</small></div></article><article className="stat-card orange"><div><span>Pendientes</span><b>44</b><small>Por revisar</small></div></article><article className="stat-card"><div><span>Cuota anunciada</span><b>$100</b><small>MXN por participante</small></div></article></div>{renderTable(people.map((p, i) => [`CR-2026-00${i + 21}`, p[0], '$100.00', `TRX-00${i + 341}`, p[4], 'Revisar']), ['Folio', 'Participante', 'Importe', 'Referencia', 'Estado', 'Acción'])}</section>}
++      {view === 'kits' && <section className="panel"><div className="panel-head"><div><h3>Control de entrega</h3><p>Busca a un participante y registra la entrega de su kit o dorsal.</p></div><span className="date-chip">Entrega de kits · 7:00 a. m.</span></div><div className="toolbar"><div className="search-box">⌕ <input placeholder="Buscar por folio, nombre o dorsal..." value={search} onChange={e => setSearch(e.target.value)}/></div><button className="btn btn-red" onClick={() => toast('Busca un participante para registrar la entrega.')}>Buscar participante</button></div>{renderTable(people.map((p, i) => [p[0], p[1], p[2], i < 2 ? 'Pendiente' : 'Entregado', i < 2 ? 'Registrar entrega' : 'Ver registro']), ['Participante', 'Dorsal', 'Categoría', 'Estado de entrega', 'Acción'])}<div className="notice-box">La entrega debe guardar fecha, hora y usuario responsable. No se permite registrar dos veces la misma entrega sin una corrección autorizada.</div></section>}
++      {view === 'reports' && <div className="report-grid">{[['Lista general','Participantes por estado, categoría, dorsal y equipo.','PDF · XLSX'],['Entrega de kits','Lista para control de entrega por categoría y dorsal.','PDF · XLSX'],['Participantes por categoría','Resumen de inscritos por modalidad y categoría.','PDF · XLSX'],['Resumen de pagos','Pagos validados, pendientes y referencias.','PDF · XLSX'],['Disponibilidad de dorsales','Prefijos, rangos, asignados y disponibles.','PDF · XLSX'],['Resumen de equipos','Número de participantes agrupados por club.','PDF · XLSX'],['Bitácora administrativa','Usuarios, acciones y periodo de actividad.','PDF · XLSX']].map((r,i)=><article className="report-card" key={r[0]}><span className="report-icon">{['▤','□','♙','$','▣','♧','◷'][i]}</span><h3>{r[0]}</h3><p>{r[1]}</p><small>{r[2]}</small><button onClick={() => toast(`Preparando vista previa de ${r[0]}.`)}>Generar reporte →</button></article>)}</div>}
++      {view === 'users' && <section className="panel"><div className="panel-head"><div><h3>Usuarios del sistema</h3><p>Administra cuentas y asigna únicamente los permisos necesarios.</p></div><button className="btn btn-red" onClick={() => toast('Formulario para crear usuario próximamente.')}>＋ Nuevo usuario</button></div>{renderTable([['Enrique Báez','enrique@cicloregistro.mx','Administrador','Activo'],['Ana Torres','ana@cicloregistro.mx','Operador de inscripciones','Activo'],['Luis Pérez','luis@cicloregistro.mx','Responsable de pagos','Activo'],['María Cruz','maria@cicloregistro.mx','Responsable de entrega','Activo'],['Comité Reto Bike','comite@cicloregistro.mx','Comité','Activo']], ['Nombre','Correo','Rol','Estado'])}<div className="notice-box">Roles previstos: administrador principal, operador de inscripciones, responsable de pagos, responsable de entrega de kits y comité organizador.</div></section>}
++      {view === 'audit' && <section className="panel"><div className="panel-head"><div><h3>Historial de operaciones</h3><p>Registro de acciones sensibles realizadas en la plataforma.</p></div><button className="btn btn-outline" onClick={() => toast('Exportación de bitácora próximamente.')}>↓ Exportar bitácora</button></div>{renderTable([['01/11/2026 10:42','Enrique Báez','Categoría','Actualizó cupo de Élite varonil'],['01/11/2026 10:18','Ana Torres','Inscripción','Cambió estado a En revisión'],['31/10/2026 16:05','Luis Pérez','Pago','Validó referencia TRX-00341'],['31/10/2026 13:22','María Cruz','Entrega','Registró entrega de kit']], ['Fecha y hora','Usuario','Módulo','Acción'])}</section>}
++      {view === 'my-registration' && <section className="panel"><div className="my-registration"><span className="eyebrow">MI PARTICIPACIÓN</span><h2>Hola, Carlos Mendoza</h2><p>Este es el estado actual de tu solicitud para el 2.º Reto Bike Izúcar 2026.</p><div className="my-bib"><small>TU DORSAL</small><b>B-024</b><span>INTERMEDIO VARONIL</span></div><div className="timeline"><div className="done"><b>Solicitud recibida</b><small>Tu información fue registrada.</small></div><div className="done"><b>Pago validado</b><small>El pago fue revisado por la organización.</small></div><div className="done"><b>Inscripción confirmada</b><small>Tu participación está confirmada.</small></div><div><b>Entrega de kit y dorsal</b><small>Pendiente para el día del evento.</small></div></div><button className="btn btn-red" onClick={() => go('receipt')}>Ver comprobante →</button><button className="btn btn-outline" onClick={() => go('promo')}>Mi imagen promocional</button></div></section>}
++      {view === 'receipt' && <section className="panel receipt-panel"><div className="receipt"><Brand/><span className="receipt-label">COMPROBANTE DE INSCRIPCIÓN</span><h2>2.º Reto Bike Izúcar 2026</h2><div className="receipt-bib">B-024</div><h3>Carlos Mendoza</h3><p>Intermedio varonil</p><div className="receipt-data"><span>Folio<b>CR-2026-00024</b></span><span>Inscripción<b>Confirmada</b></span><span>Pago<b>Validado</b></span><span>Fecha del evento<b>29 noviembre 2026</b></span></div><small>Este comprobante refleja el estado mostrado en la demostración y no sustituye los requisitos oficiales del evento.</small></div><button className="btn btn-red" onClick={() => toast('La descarga PDF estará disponible al implementar el módulo de comprobantes.')}>↓ Descargar comprobante</button></section>}
++      {view === 'promo' && <section className="panel promo-panel"><div className="promo-preview"><span>2.º RETO</span><div className="promo-rider">🚵</div><b>CARLOS<br/>MENDOZA</b><i>INTERMEDIO VARONIL</i><strong>B-024</strong><small>40 KM · IZÚCAR · 29 NOV 2026</small></div><div className="promo-info"><span className="eyebrow">COMPARTE TU RETO</span><h2>Tu pasión merece<br/>ser compartida.</h2><p>Genera una imagen personalizada con tu fotografía, nombre, categoría y dorsal definitivo.</p><div className="notice-box">La imagen promocional solo se habilitará cuando la inscripción esté confirmada y el dorsal haya sido asignado.</div><button className="btn btn-red" onClick={() => toast('La generación y descarga de imagen se implementará en una fase posterior.')}>Generar imagen →</button></div></section>}
++      <footer className="admin-footer"><span>© 2026 CICLOREGISTRO PWA</span><span>Prototipo visual · Datos ficticios de demostración</span></footer></div>
++    </main>
++    {notice && <div className="toast">{notice}</div>}
++  </div>
++}
+ export default App
+diff --git a/src/index.css b/src/index.css
+index 5fb3313..c25994b 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -1,111 +1,2 @@
+-:root {
+-  --text: #6b6375;
+-  --text-h: #08060d;
+-  --bg: #fff;
+-  --border: #e5e4e7;
+-  --code-bg: #f4f3ec;
+-  --accent: #aa3bff;
+-  --accent-bg: rgba(170, 59, 255, 0.1);
+-  --accent-border: rgba(170, 59, 255, 0.5);
+-  --social-bg: rgba(244, 243, 236, 0.5);
+-  --shadow:
+-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+-
+-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+-  --mono: ui-monospace, Consolas, monospace;
+-
+-  font: 18px/145% var(--sans);
+-  letter-spacing: 0.18px;
+-  color-scheme: light dark;
+-  color: var(--text);
+-  background: var(--bg);
+-  font-synthesis: none;
+-  text-rendering: optimizeLegibility;
+-  -webkit-font-smoothing: antialiased;
+-  -moz-osx-font-smoothing: grayscale;
+-
+-  @media (max-width: 1024px) {
+-    font-size: 16px;
+-  }
+-}
+-
+-@media (prefers-color-scheme: dark) {
+-  :root {
+-    --text: #9ca3af;
+-    --text-h: #f3f4f6;
+-    --bg: #16171d;
+-    --border: #2e303a;
+-    --code-bg: #1f2028;
+-    --accent: #c084fc;
+-    --accent-bg: rgba(192, 132, 252, 0.15);
+-    --accent-border: rgba(192, 132, 252, 0.5);
+-    --social-bg: rgba(47, 48, 58, 0.5);
+-    --shadow:
+-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+-  }
+-
+-  #social .button-icon {
+-    filter: invert(1) brightness(2);
+-  }
+-}
+-
+-#root {
+-  width: 1126px;
+-  max-width: 100%;
+-  margin: 0 auto;
+-  text-align: center;
+-  border-inline: 1px solid var(--border);
+-  min-height: 100svh;
+-  display: flex;
+-  flex-direction: column;
+-  box-sizing: border-box;
+-}
+-
+-body {
+-  margin: 0;
+-}
+-
+-h1,
+-h2 {
+-  font-family: var(--heading);
+-  font-weight: 500;
+-  color: var(--text-h);
+-}
+-
+-h1 {
+-  font-size: 56px;
+-  letter-spacing: -1.68px;
+-  margin: 32px 0;
+-  @media (max-width: 1024px) {
+-    font-size: 36px;
+-    margin: 20px 0;
+-  }
+-}
+-h2 {
+-  font-size: 24px;
+-  line-height: 118%;
+-  letter-spacing: -0.24px;
+-  margin: 0 0 8px;
+-  @media (max-width: 1024px) {
+-    font-size: 20px;
+-  }
+-}
+-p {
+-  margin: 0;
+-}
+-
+-code,
+-.counter {
+-  font-family: var(--mono);
+-  display: inline-flex;
+-  border-radius: 4px;
+-  color: var(--text-h);
+-}
+-
+-code {
+-  font-size: 15px;
+-  line-height: 135%;
+-  padding: 4px 8px;
+-  background: var(--code-bg);
+-}
++@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
++:root{font-family:'DM Sans',Arial,sans-serif;color:#171719;background:#f5f5f4;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-optical-sizing:auto;font-weight:400}*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}#root{min-height:100vh}::selection{background:#f3b5b5;color:#171719}

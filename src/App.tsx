@@ -1,122 +1,102 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useMemo, useState } from 'react'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+type View = 'home' | 'login' | 'register' | 'track' | 'dashboard' | 'requests' | 'participants' | 'categories' | 'bibs' | 'payments' | 'kits' | 'reports' | 'users' | 'audit' | 'my-registration' | 'receipt' | 'promo'
+type Role = 'Administrador' | 'Operador de inscripciones' | 'Responsable de pagos' | 'Responsable de entrega' | 'Comité'
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+const categories = [
+  { name: 'Élite varonil', mode: 'Varonil', prefix: 'A', range: '001–050', enrolled: 38, capacity: 50 },
+  { name: 'Intermedio varonil', mode: 'Varonil', prefix: 'B', range: '001–080', enrolled: 64, capacity: 80 },
+  { name: 'Principiante varonil', mode: 'Varonil', prefix: 'C', range: '001–100', enrolled: 72, capacity: 100 },
+  { name: 'Veteranos varonil 60+', mode: 'Varonil', prefix: 'D', range: '001–040', enrolled: 21, capacity: 40 },
+  { name: 'Intermedio femenil', mode: 'Femenil', prefix: 'E', range: '001–060', enrolled: 31, capacity: 60 },
+  { name: 'Principiante femenil', mode: 'Femenil', prefix: 'F', range: '001–060', enrolled: 27, capacity: 60 },
+]
+const people = [
+  ['Carlos Mendoza', 'B-024', 'Intermedio varonil', 'Confirmada', 'Validado'],
+  ['Mariana López', 'E-018', 'Intermedio femenil', 'Dorsal asignado', 'Pendiente'],
+  ['Jorge Sánchez', 'C-052', 'Principiante varonil', 'En revisión', 'Pendiente'],
+  ['Ana Martínez', 'F-011', 'Principiante femenil', 'Confirmada', 'Validado'],
+  ['Roberto Díaz', '—', 'Élite varonil', 'Solicitud recibida', 'Pendiente'],
+]
+const menu: { id: View; label: string; icon: string; group: string }[] = [
+  { id: 'dashboard', label: 'Resumen general', icon: '▦', group: 'GENERAL' },
+  { id: 'requests', label: 'Solicitudes', icon: '▤', group: 'GENERAL' },
+  { id: 'participants', label: 'Participantes', icon: '♙', group: 'GENERAL' },
+  { id: 'categories', label: 'Categorías y cupos', icon: '◈', group: 'CONFIGURACIÓN' },
+  { id: 'bibs', label: 'Dorsales', icon: '▣', group: 'CONFIGURACIÓN' },
+  { id: 'payments', label: 'Pagos', icon: '$', group: 'OPERACIÓN' },
+  { id: 'kits', label: 'Entrega de kits', icon: '□', group: 'OPERACIÓN' },
+  { id: 'reports', label: 'Reportes', icon: '▥', group: 'OPERACIÓN' },
+  { id: 'users', label: 'Usuarios y roles', icon: '♧', group: 'SISTEMA' },
+  { id: 'audit', label: 'Bitácora', icon: '◷', group: 'SISTEMA' },
+]
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function Brand({ light = false }: { light?: boolean }) {
+  return <div className={`brand ${light ? 'brand-light' : ''}`}><span className="brand-mark">C</span><span><b>CICLO</b>REGISTRO<small>PLATAFORMA DE EVENTO</small></span></div>
 }
+function Status({ children }: { children: string }) {
+  const cls = children.toLowerCase().includes('valid') || children.toLowerCase().includes('confirm') || children.toLowerCase().includes('asignado') || children.toLowerCase().includes('entregado') ? 'success' : children.toLowerCase().includes('rechaz') || children.toLowerCase().includes('cancel') ? 'danger' : 'warning'
+  return <span className={`status ${cls}`}>{children}</span>
+}
+function Field({ label, placeholder, type = 'text', required = false }: { label: string; placeholder?: string; type?: string; required?: boolean }) {
+  return <label className="field"><span>{label}{required && <i> *</i>}</span><input type={type} placeholder={placeholder ?? label} /></label>
+}
+function App() {
+  const [view, setView] = useState<View>('home')
+  const [role, setRole] = useState<Role>('Administrador')
+  const [mobileMenu, setMobileMenu] = useState(false)
+  const [notice, setNotice] = useState('')
+  const [search, setSearch] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('Todas las categorías')
+  const [filter, setFilter] = useState('Todos')
+  const [registerStep, setRegisterStep] = useState(1)
+  const filteredPeople = useMemo(() => people.filter(p => (p.join(' ').toLowerCase().includes(search.toLowerCase())) && (selectedCategory === 'Todas las categorías' || p[2] === selectedCategory) && (filter === 'Todos' || p[3] === filter)), [search, selectedCategory, filter])
+  const go = (next: View) => { setView(next); setNotice(''); setMobileMenu(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+  const toast = (message: string) => { setNotice(message); window.setTimeout(() => setNotice(''), 2800) }
 
+  if (view === 'home' || view === 'login' || view === 'register' || view === 'track') {
+    return <div className="public-shell">
+      <header className="public-nav"><Brand /><nav><button onClick={() => go('home')}>Inicio</button><a href="#event-info" onClick={() => go('home')}>El evento</a><a href="#categories" onClick={() => go('home')}>Categorías</a><button className="nav-login" onClick={() => go('login')}>Iniciar sesión <span>↗</span></button></nav></header>
+      {view === 'home' && <>
+        <main className="landing-hero"><div className="hero-copy"><span className="eyebrow"><span className="live-dot"/> INSCRIPCIONES DEL EVENTO</span><h1>El reto comienza<br/>con <em>un registro.</em></h1><p>Prepárate para vivir la emoción del ciclismo. Registra tu participación en el 2.º Reto Bike Izúcar 2026 y forma parte de esta gran experiencia.</p><div className="hero-actions"><button className="btn btn-red" onClick={() => go('register')}>Inscribirme ahora <span>→</span></button><button className="btn btn-outline" onClick={() => go('track')}>Consultar mi inscripción</button></div><div className="hero-note"><span>✓</span> Registro en línea · Consulta tu folio cuando quieras</div></div><div className="hero-art"><div className="art-glow"/><div className="art-ring ring-one"/><div className="art-ring ring-two"/><div className="art-number">02</div><div className="art-event"><b>RETO<br/>BIKE</b><span>IZÚCAR 2026</span></div><div className="art-rider">🚵</div><div className="art-distance"><b>40</b><span>KM<br/>DE RETO</span></div><div className="art-date">29 NOV <small>2026</small></div></div></main>
+        <section className="event-strip" id="event-info"><div><small>FECHA</small><b>29 NOVIEMBRE 2026</b></div><div><small>RECORRIDO</small><b>40 KILÓMETROS</b></div><div><small>PUNTO DE REUNIÓN</small><b>ZÓCALO DE IZÚCAR</b></div><div><small>CUOTA ANUNCIADA</small><b>$100 MXN</b></div></section>
+        <section className="public-section" id="categories"><div className="section-heading"><div><span className="eyebrow">COMPITE A TU MANERA</span><h2>Categorías del reto</h2></div><p>Encuentra la categoría que corresponde a tu modalidad. Los rangos de edad y cupos serán configurados por la organización.</p></div><div className="category-cards">{categories.map((c, i) => <article className="category-card" key={c.name}><span className="cat-index">0{i + 1}</span><small>{c.mode.toUpperCase()}</small><h3>{c.name}</h3><div className="cat-bottom"><span>Premiación publicada</span><b>{c.prefix}</b></div></article>)}</div><div className="public-cta"><div><b>¿Listo para formar parte del reto?</b><span>Completa tu registro y guarda tu folio.</span></div><button className="btn btn-red" onClick={() => go('register')}>Comenzar inscripción →</button></div></section>
+        <footer className="public-footer"><Brand light/><span>© 2026 CICLOREGISTRO PWA · 2.º Reto Bike Izúcar</span><span>Una sola plataforma para organizar mejor la experiencia del ciclista.</span></footer>
+      </>}
+      {view === 'login' && <main className="auth-layout"><div className="auth-aside"><span className="eyebrow">ACCESO A LA PLATAFORMA</span><h1>Tu evento,<br/><em>bajo control.</em></h1><p>Ingresa para consultar tu inscripción o acceder a las herramientas de organización.</p><div className="auth-aside-foot">02 / RETO BIKE IZÚCAR 2026</div></div><div className="auth-card"><div className="auth-card-head"><Brand/><span className="secure-label">ACCESO SEGURO</span></div><h2>Bienvenido de vuelta</h2><p className="muted">Ingresa tus datos para continuar.</p><form onSubmit={e => { e.preventDefault(); toast('Vista de demostración: la autenticación se conectará en una siguiente fase.') }}><Field label="Correo electrónico" placeholder="nombre@correo.com" type="email" required/><Field label="Contraseña" placeholder="Ingresa tu contraseña" type="password" required/><div className="form-between"><label className="check-label"><input type="checkbox"/> Recordarme</label><button type="button" className="text-button" onClick={() => toast('La recuperación de contraseña se habilitará con el backend.')}>¿Olvidaste tu contraseña?</button></div><button className="btn btn-red btn-full">Iniciar sesión <span>→</span></button></form><div className="auth-divider"><span>¿Aún no tienes inscripción?</span></div><button className="btn btn-outline btn-full" onClick={() => go('register')}>Realizar mi inscripción</button><button className="back-link" onClick={() => go('home')}>← Volver al inicio</button></div></main>}
+      {view === 'register' && <main className="registration-wrap"><button className="back-link" onClick={() => go('home')}>← Volver al inicio</button><div className="registration-heading"><span className="eyebrow">2.º RETO BIKE IZÚCAR 2026</span><h1>Tu lugar en la salida<br/><em>comienza aquí.</em></h1><p>Completa tus datos para solicitar tu inscripción. Los campos marcados son obligatorios.</p></div><div className="stepper"><div className={registerStep >= 1 ? 'step active' : 'step'}><b>01</b><span>Datos personales</span></div><i/><div className={registerStep >= 2 ? 'step active' : 'step'}><b>02</b><span>Datos deportivos</span></div><i/><div className={registerStep >= 3 ? 'step active' : 'step'}><b>03</b><span>Confirmación</span></div></div><div className="registration-card"><div className="registration-card-title"><div><small>PASO {registerStep} DE 3</small><h2>{registerStep === 1 ? 'Información personal' : registerStep === 2 ? 'Información deportiva' : 'Revisa tu solicitud'}</h2></div><span className="required-note">* Obligatorio</span></div>{registerStep === 1 && <div className="form-grid"><Field label="Nombre(s)" placeholder="Tu nombre" required/><Field label="Apellidos" placeholder="Tus apellidos" required/><Field label="Fecha de nacimiento" type="date" required/><Field label="Teléfono" placeholder="10 dígitos" required/><Field label="Correo electrónico" placeholder="nombre@correo.com" type="email" required/><Field label="Nombre de contacto de emergencia" placeholder="Nombre completo" required/><Field label="Teléfono de emergencia" placeholder="Teléfono de contacto" required/></div>}{registerStep === 2 && <div className="form-grid"><Field label="Club o equipo" placeholder="Nombre de tu equipo (opcional)"/><label className="field"><span>Modalidad *</span><select><option>Selecciona una modalidad</option><option>Varonil</option><option>Femenil</option></select></label><label className="field span-two"><span>Categoría solicitada *</span><select><option>Selecciona tu categoría</option>{categories.map(c => <option key={c.name}>{c.name}</option>)}</select></label><div className="form-hint span-two">La categoría definitiva dependerá de las reglas de edad y elegibilidad que configure la organización.</div><label className="check-label span-two"><input type="checkbox"/> Acepto el aviso de privacidad y autorizo el uso de mis datos para gestionar mi inscripción.</label></div>}{registerStep === 3 && <div className="review-box"><div className="review-icon">✓</div><h3>Tu información está lista</h3><p>Al enviar, se generará una solicitud con folio para que puedas consultar su estado. Esto todavía no confirma el pago ni asigna un dorsal.</p><div className="review-warning">La inscripción quedará como <b>Solicitud recibida</b> y estará sujeta a revisión.</div></div>}<div className="registration-actions">{registerStep > 1 && <button className="btn btn-outline" onClick={() => setRegisterStep(s => s - 1)}>← Anterior</button>}<button className="btn btn-red" onClick={() => registerStep < 3 ? setRegisterStep(s => s + 1) : toast('Solicitud de demostración enviada. La API se conectará en la siguiente fase.')}>{registerStep === 3 ? 'Enviar solicitud →' : 'Continuar →'}</button></div></div></main>}
+      {view === 'track' && <main className="track-wrap"><div className="track-card"><span className="eyebrow">SEGUIMIENTO DE INSCRIPCIÓN</span><h1>Consulta tu <em>folio.</em></h1><p>Ingresa el folio de tu solicitud para revisar el estado de tu inscripción.</p><form onSubmit={e => { e.preventDefault(); toast('Consulta de demostración: se mostrarán datos al conectar la API.') }}><Field label="Folio de inscripción" placeholder="Ej. CR-2026-0001" required/><Field label="Correo electrónico registrado" placeholder="nombre@correo.com" type="email" required/><button className="btn btn-red btn-full">Consultar inscripción →</button></form><button className="back-link" onClick={() => go('home')}>← Volver al inicio</button></div></main>}
+      {notice && <div className="toast">{notice}</div>}
+    </div>
+  }
+
+  const activeItem = menu.find(item => item.id === view)
+  const pageTitle: Record<string, string> = { dashboard: 'Resumen general', requests: 'Solicitudes de inscripción', participants: 'Participantes', categories: 'Categorías y cupos', bibs: 'Control de dorsales', payments: 'Control de pagos', kits: 'Entrega de kits y dorsales', reports: 'Reportes y exportaciones', users: 'Usuarios y permisos', audit: 'Bitácora de actividad', 'my-registration': 'Mi inscripción', receipt: 'Comprobante digital', promo: 'Imagen promocional' }
+  const title = pageTitle[view] ?? 'Resumen general'
+  const statCards = view === 'dashboard' ? [['248', 'Solicitudes recibidas', '+12 esta semana', 'red'], ['186', 'Inscripciones confirmadas', '75% del total', 'green'], ['32', 'Pendientes de revisión', 'Requieren atención', 'orange'], ['142', 'Pagos validados', '$14,200 MXN', 'dark']] : []
+  const renderTable = (rows: string[][], headers: string[]) => <div className="table-wrap"><table><thead><tr>{headers.map(h => <th key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j}>{j === row.length - 1 || (cell === 'Confirmada' || cell === 'En revisión' || cell === 'Dorsal asignado' || cell === 'Validado' || cell === 'Pendiente') ? <Status>{cell}</Status> : cell}</td>)}</tr>)}</tbody></table></div>
+
+  return <div className="admin-shell">
+    <aside className={`sidebar ${mobileMenu ? 'sidebar-open' : ''}`}><div className="sidebar-brand"><Brand light/><button className="close-menu" onClick={() => setMobileMenu(false)}>×</button></div><div className="event-switch"><span className="event-avatar">02</span><div><b>2.º Reto Bike Izúcar</b><small>EVENTO ACTIVO · 2026</small></div><span>⌄</span></div><div className="sidebar-nav">{['GENERAL', 'CONFIGURACIÓN', 'OPERACIÓN', 'SISTEMA'].map(group => <div className="nav-group" key={group}><small>{group}</small>{menu.filter(item => item.group === group).map(item => <button key={item.id} className={view === item.id ? 'active' : ''} onClick={() => go(item.id)}><span className="nav-icon">{item.icon}</span>{item.label}{item.id === 'requests' && <i>8</i>}</button>)}</div>)}</div><div className="sidebar-bottom"><div className="connection"><span/> Conexión local activa</div><button className="profile-mini" onClick={() => go('users')}><span className="profile-avatar">EB</span><span><b>Enrique Báez</b><small>{role}</small></span><span>···</span></button><button className="logout" onClick={() => go('home')}>↪ Cerrar sesión</button></div></aside>
+    <main className="admin-main"><header className="admin-topbar"><button className="hamburger" onClick={() => setMobileMenu(v => !v)}>☰</button><div className="breadcrumbs">CICLOREGISTRO <span>/</span> {activeItem?.group ?? 'PARTICIPANTE'} <span>/</span> <b>{title.toUpperCase()}</b></div><div className="topbar-actions"><span className="top-date">● Evento activo</span><button className="icon-button" onClick={() => toast('No tienes notificaciones nuevas.')}>♧<i/></button><select value={role} onChange={e => setRole(e.target.value as Role)} aria-label="Cambiar rol de demostración"><option>Administrador</option><option>Operador de inscripciones</option><option>Responsable de pagos</option><option>Responsable de entrega</option><option>Comité</option></select></div></header>
+      <div className="page-content"><div className="page-heading"><div><span className="eyebrow">PANEL DE CONTROL / 2026</span><h1>{title}</h1><p>{view === 'dashboard' ? 'Aquí tienes un resumen de la operación del evento.' : 'Administra y consulta la información del 2.º Reto Bike Izúcar 2026.'}</p></div><div className="heading-actions"><span className="date-chip">◷ 29 NOV 2026</span>{view === 'requests' && <button className="btn btn-red" onClick={() => toast('Formulario de nueva solicitud próximamente.')}>＋ Nueva solicitud</button>}{view === 'participants' && <button className="btn btn-red" onClick={() => toast('Alta manual de participante próximamente.')}>＋ Agregar participante</button>}</div></div>
+      {view === 'dashboard' && <><div className="welcome-banner"><div><span>BIENVENIDO DE NUEVO, ENRIQUE</span><h2>La organización empieza<br/>con una buena <em>vista general.</em></h2><p>Consulta el avance de inscripciones y mantén cada operación bajo control.</p></div><div className="banner-badge"><span>RETO</span><b>02</b><small>IZÚCAR · 2026</small></div></div><div className="stats-grid">{statCards.map(s => <article className={`stat-card ${s[3]}`} key={s[1]}><div><span>{s[1]}</span><b>{s[0]}</b><small>{s[2]}</small></div><i>{s[3] === 'red' ? '▤' : s[3] === 'green' ? '✓' : s[3] === 'orange' ? '◷' : '$'}</i></article>)}</div><div className="dashboard-grid"><section className="panel chart-panel"><div className="panel-head"><div><h3>Inscripciones por categoría</h3><p>Ocupación actual de los cupos configurados</p></div><button className="more-button" onClick={() => go('categories')}>Ver categorías ↗</button></div><div className="bar-list">{categories.map(c => <div className="bar-row" key={c.name}><div><span>{c.name}</span><b>{c.enrolled}/{c.capacity}</b></div><div className="bar-track"><i style={{ width: `${c.enrolled / c.capacity * 100}%` }}/></div></div>)}</div></section><section className="panel attention-panel"><div className="panel-head"><div><h3>Requieren atención</h3><p>Tareas pendientes de operación</p></div><span className="counter">08</span></div><button onClick={() => go('requests')}><span className="attention-icon orange-icon">◷</span><span><b>Solicitudes por revisar</b><small>8 registros pendientes</small></span><i>→</i></button><button onClick={() => go('payments')}><span className="attention-icon red-icon">$</span><span><b>Pagos por validar</b><small>14 pagos pendientes</small></span><i>→</i></button><button onClick={() => go('kits')}><span className="attention-icon dark-icon">□</span><span><b>Kits por entregar</b><small>44 participantes</small></span><i>→</i></button></section></div><section className="panel recent-panel"><div className="panel-head"><div><h3>Registros recientes</h3><p>Últimas solicitudes recibidas</p></div><button className="more-button" onClick={() => go('requests')}>Ver todas →</button></div>{renderTable(people.slice(0, 4), ['Participante', 'Dorsal', 'Categoría', 'Inscripción', 'Pago'])}</section></>}
+      {view === 'requests' && <section className="panel"><div className="toolbar"><div className="search-box">⌕ <input placeholder="Buscar por nombre, folio o correo..." value={search} onChange={e => setSearch(e.target.value)}/></div><select value={filter} onChange={e => setFilter(e.target.value)}><option>Todos</option><option>Solicitud recibida</option><option>En revisión</option><option>Confirmada</option></select><button className="btn btn-outline" onClick={() => toast('Filtros aplicados.')}>Filtrar</button></div>{renderTable(filteredPeople.map((p, i) => [`CR-2026-00${i + 21}`, p[0], p[2], p[3], p[4], 'Ver detalle →']), ['Folio', 'Participante', 'Categoría', 'Estado', 'Pago', 'Acción'])}</section>}
+      {view === 'participants' && <section className="panel"><div className="toolbar"><div className="search-box">⌕ <input placeholder="Buscar participante..." value={search} onChange={e => setSearch(e.target.value)}/></div><select value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)}><option>Todas las categorías</option>{categories.map(c => <option key={c.name}>{c.name}</option>)}</select><button className="btn btn-outline" onClick={() => toast('Se preparará la exportación de participantes.')}>↓ Exportar</button></div>{renderTable(filteredPeople.map((p, i) => [`${i + 1}`.padStart(3, '0'), p[0], p[1], p[2], p[3], '⋯']), ['#', 'Nombre completo', 'Dorsal', 'Categoría', 'Estado', 'Más'])}</section>}
+      {view === 'categories' && <><div className="stats-grid compact-stats"><article className="stat-card"><div><span>Categorías activas</span><b>06</b><small>Varonil y femenil</small></div></article><article className="stat-card green"><div><span>Participantes registrados</span><b>253</b><small>En todas las categorías</small></div></article><article className="stat-card orange"><div><span>Cupos disponibles</span><b>147</b><small>Según configuración demo</small></div></article></div><section className="panel"><div className="panel-head"><div><h3>Configuración de categorías</h3><p>Los cupos y rangos mostrados son datos de demostración, no cifras oficiales.</p></div><button className="btn btn-red" onClick={() => toast('Formulario para crear categoría próximamente.')}>＋ Nueva categoría</button></div><div className="category-admin-grid">{categories.map(c => <article className="category-admin" key={c.name}><div className="category-admin-top"><span className="prefix-box">{c.prefix}</span><Status>Activa</Status></div><h3>{c.name}</h3><small>{c.mode} · Prefijo {c.prefix} · Dorsales {c.range}</small><div className="capacity-line"><span>Ocupación de cupo</span><b>{c.enrolled} / {c.capacity}</b></div><div className="bar-track"><i style={{ width: `${c.enrolled / c.capacity * 100}%` }}/></div><button onClick={() => toast(`Editar ${c.name}: configuración visual de demostración.`)}>Editar configuración →</button></article>)}</div></section></>}
+      {view === 'bibs' && <><section className="stats-grid compact-stats"><article className="stat-card"><div><span>Dorsales asignados</span><b>186</b><small>De todos los rangos</small></div></article><article className="stat-card green"><div><span>Dorsales disponibles</span><b>144</b><small>En rangos de demostración</small></div></article><article className="stat-card orange"><div><span>Rangos por agotarse</span><b>02</b><small>Requieren seguimiento</small></div></article></section><section className="panel"><div className="panel-head"><div><h3>Rangos de dorsales</h3><p>Prefijos y rangos configurados por categoría.</p></div><button className="btn btn-red" onClick={() => toast('Configuración de rango próximamente.')}>＋ Configurar rango</button></div>{renderTable(categories.map(c => [c.name, c.prefix, c.range, `${c.enrolled}`, `${c.capacity - c.enrolled}`, 'Editar']), ['Categoría', 'Prefijo', 'Rango autorizado', 'Asignados', 'Disponibles', 'Acción'])}<div className="notice-box">ⓘ La asignación definitiva de dorsales deberá realizarse desde el servidor mediante una transacción para evitar duplicados.</div></section></>}
+      {view === 'payments' && <section className="panel"><div className="panel-head"><div><h3>Registro de pagos</h3><p>La validación se realiza manualmente por personal autorizado.</p></div><button className="btn btn-outline" onClick={() => toast('Exportación de pagos próximamente.')}>↓ Exportar pagos</button></div><div className="stats-grid compact-stats"><article className="stat-card"><div><span>Pagos validados</span><b>142</b><small>$14,200 MXN</small></div></article><article className="stat-card orange"><div><span>Pendientes</span><b>44</b><small>Por revisar</small></div></article><article className="stat-card"><div><span>Cuota anunciada</span><b>$100</b><small>MXN por participante</small></div></article></div>{renderTable(people.map((p, i) => [`CR-2026-00${i + 21}`, p[0], '$100.00', `TRX-00${i + 341}`, p[4], 'Revisar']), ['Folio', 'Participante', 'Importe', 'Referencia', 'Estado', 'Acción'])}</section>}
+      {view === 'kits' && <section className="panel"><div className="panel-head"><div><h3>Control de entrega</h3><p>Busca a un participante y registra la entrega de su kit o dorsal.</p></div><span className="date-chip">Entrega de kits · 7:00 a. m.</span></div><div className="toolbar"><div className="search-box">⌕ <input placeholder="Buscar por folio, nombre o dorsal..." value={search} onChange={e => setSearch(e.target.value)}/></div><button className="btn btn-red" onClick={() => toast('Busca un participante para registrar la entrega.')}>Buscar participante</button></div>{renderTable(people.map((p, i) => [p[0], p[1], p[2], i < 2 ? 'Pendiente' : 'Entregado', i < 2 ? 'Registrar entrega' : 'Ver registro']), ['Participante', 'Dorsal', 'Categoría', 'Estado de entrega', 'Acción'])}<div className="notice-box">La entrega debe guardar fecha, hora y usuario responsable. No se permite registrar dos veces la misma entrega sin una corrección autorizada.</div></section>}
+      {view === 'reports' && <div className="report-grid">{[['Lista general','Participantes por estado, categoría, dorsal y equipo.','PDF · XLSX'],['Entrega de kits','Lista para control de entrega por categoría y dorsal.','PDF · XLSX'],['Participantes por categoría','Resumen de inscritos por modalidad y categoría.','PDF · XLSX'],['Resumen de pagos','Pagos validados, pendientes y referencias.','PDF · XLSX'],['Disponibilidad de dorsales','Prefijos, rangos, asignados y disponibles.','PDF · XLSX'],['Resumen de equipos','Número de participantes agrupados por club.','PDF · XLSX'],['Bitácora administrativa','Usuarios, acciones y periodo de actividad.','PDF · XLSX']].map((r,i)=><article className="report-card" key={r[0]}><span className="report-icon">{['▤','□','♙','$','▣','♧','◷'][i]}</span><h3>{r[0]}</h3><p>{r[1]}</p><small>{r[2]}</small><button onClick={() => toast(`Preparando vista previa de ${r[0]}.`)}>Generar reporte →</button></article>)}</div>}
+      {view === 'users' && <section className="panel"><div className="panel-head"><div><h3>Usuarios del sistema</h3><p>Administra cuentas y asigna únicamente los permisos necesarios.</p></div><button className="btn btn-red" onClick={() => toast('Formulario para crear usuario próximamente.')}>＋ Nuevo usuario</button></div>{renderTable([['Enrique Báez','enrique@cicloregistro.mx','Administrador','Activo'],['Ana Torres','ana@cicloregistro.mx','Operador de inscripciones','Activo'],['Luis Pérez','luis@cicloregistro.mx','Responsable de pagos','Activo'],['María Cruz','maria@cicloregistro.mx','Responsable de entrega','Activo'],['Comité Reto Bike','comite@cicloregistro.mx','Comité','Activo']], ['Nombre','Correo','Rol','Estado'])}<div className="notice-box">Roles previstos: administrador principal, operador de inscripciones, responsable de pagos, responsable de entrega de kits y comité organizador.</div></section>}
+      {view === 'audit' && <section className="panel"><div className="panel-head"><div><h3>Historial de operaciones</h3><p>Registro de acciones sensibles realizadas en la plataforma.</p></div><button className="btn btn-outline" onClick={() => toast('Exportación de bitácora próximamente.')}>↓ Exportar bitácora</button></div>{renderTable([['01/11/2026 10:42','Enrique Báez','Categoría','Actualizó cupo de Élite varonil'],['01/11/2026 10:18','Ana Torres','Inscripción','Cambió estado a En revisión'],['31/10/2026 16:05','Luis Pérez','Pago','Validó referencia TRX-00341'],['31/10/2026 13:22','María Cruz','Entrega','Registró entrega de kit']], ['Fecha y hora','Usuario','Módulo','Acción'])}</section>}
+      {view === 'my-registration' && <section className="panel"><div className="my-registration"><span className="eyebrow">MI PARTICIPACIÓN</span><h2>Hola, Carlos Mendoza</h2><p>Este es el estado actual de tu solicitud para el 2.º Reto Bike Izúcar 2026.</p><div className="my-bib"><small>TU DORSAL</small><b>B-024</b><span>INTERMEDIO VARONIL</span></div><div className="timeline"><div className="done"><b>Solicitud recibida</b><small>Tu información fue registrada.</small></div><div className="done"><b>Pago validado</b><small>El pago fue revisado por la organización.</small></div><div className="done"><b>Inscripción confirmada</b><small>Tu participación está confirmada.</small></div><div><b>Entrega de kit y dorsal</b><small>Pendiente para el día del evento.</small></div></div><button className="btn btn-red" onClick={() => go('receipt')}>Ver comprobante →</button><button className="btn btn-outline" onClick={() => go('promo')}>Mi imagen promocional</button></div></section>}
+      {view === 'receipt' && <section className="panel receipt-panel"><div className="receipt"><Brand/><span className="receipt-label">COMPROBANTE DE INSCRIPCIÓN</span><h2>2.º Reto Bike Izúcar 2026</h2><div className="receipt-bib">B-024</div><h3>Carlos Mendoza</h3><p>Intermedio varonil</p><div className="receipt-data"><span>Folio<b>CR-2026-00024</b></span><span>Inscripción<b>Confirmada</b></span><span>Pago<b>Validado</b></span><span>Fecha del evento<b>29 noviembre 2026</b></span></div><small>Este comprobante refleja el estado mostrado en la demostración y no sustituye los requisitos oficiales del evento.</small></div><button className="btn btn-red" onClick={() => toast('La descarga PDF estará disponible al implementar el módulo de comprobantes.')}>↓ Descargar comprobante</button></section>}
+      {view === 'promo' && <section className="panel promo-panel"><div className="promo-preview"><span>2.º RETO</span><div className="promo-rider">🚵</div><b>CARLOS<br/>MENDOZA</b><i>INTERMEDIO VARONIL</i><strong>B-024</strong><small>40 KM · IZÚCAR · 29 NOV 2026</small></div><div className="promo-info"><span className="eyebrow">COMPARTE TU RETO</span><h2>Tu pasión merece<br/>ser compartida.</h2><p>Genera una imagen personalizada con tu fotografía, nombre, categoría y dorsal definitivo.</p><div className="notice-box">La imagen promocional solo se habilitará cuando la inscripción esté confirmada y el dorsal haya sido asignado.</div><button className="btn btn-red" onClick={() => toast('La generación y descarga de imagen se implementará en una fase posterior.')}>Generar imagen →</button></div></section>}
+      <footer className="admin-footer"><span>© 2026 CICLOREGISTRO PWA</span><span>Prototipo visual · Datos ficticios de demostración</span></footer></div>
+    </main>
+    {notice && <div className="toast">{notice}</div>}
+  </div>
+}
 export default App
